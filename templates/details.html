@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="container my-5">
+    <div class="row">
+        {% for l in detail %}
+        <div class="col-lg-5">
+            <div class="detail-img">
+                <img src="/media/{{l.itemimg}}" class="img-fluid w-100" alt="">
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="detail-text mx-5">
+                <h2>{{l.itemname}}</h2>
+                <p><b>Category:</b> <span>{{l.itemcategory}}</span> </p>
+                <p>{{l.itemdesc}}</p>
+                <p>PRICE: <b>₹{{l.itemprice}}</b><br><s>₹{{l.itemdiscount}}</s>(Incl of all Taxes)</p>
+                <a href="{% url "add_to_cart" l.id %}"><i class="fa-solid fa-cart-shopping me-2"></i>Add Cart</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+<hr>
+<section class="container">
+    <div class="row">
+        {% for i in other %}
+        <div class="col-lg-3">
+            <a href="{% url "details" i.id %}" class="text-dark">
+                <div class="detail-other p-3">
+                <img src="/media/{{i.itemimg}}" alt="item image" class="img-fluid w-100">
+                <div class="other-text">
+                    <p>{{i.itemname | truncatewords:6}}</p>
+                    <p>PRICE: <b>₹{{i.itemprice}}</b><br><s>₹{{i.itemdiscount}}</s>(Incl of all Taxes)</p>
+                </div>
+            </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+<hr>
+
+{% endblock content %}

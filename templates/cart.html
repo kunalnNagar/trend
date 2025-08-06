@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="py-4 my-4 container cart">
+    <div class="cart-head">
+        <h1 class="text-center">Cart</h1>
+    </div>
+    {% if cart_item %}
+    <div class="cart row">
+        <div class="col-lg-8 new">
+            {% for item in cart_item %}
+            <div class="cart-item row">
+                <div class="col-lg-3">
+                    <img src="/media/{{item.product.itemimg}}" class="img-fluid h-100" alt="">
+                </div>
+                <div class="col-lg-9">
+                    <div class="item-text">
+                        <h5>{{item.product.itemname}}</h5>
+                        <p><b>Category:</b> <span>{{item.product.itemcategory}}</span> </p>
+                        <p>{{item.product.itemdesc}}</p>
+                        <h6><del>₹{{item.product.itemdiscount}} </del><b>₹{{item.product.itemprice}}</b>(Incl of all Taxes)</h6>
+                        <div class="cart-btn mt-3">
+                            <a href="{% url "update_quantity" item.id "decrease" %}" class="sub">-</a>
+                            <input type="text" value="{{item.quantity}}" name="" id="">
+                            <a href="{% url "update_quantity" item.id "increase" %}" class="sub">+</a>
+                            <a href="{% url "remove_item" item.id %}" class="btn btn-danger ms-4">Remove</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="col-lg-4">
+            <div class="order">
+                <h5>Order Detail</h5>
+                <hr>
+                <p>Total Items: <b>{{total_quantity}}</b>
+                </p>
+                <hr>
+                <h5>Total Price: <b>{{total_price}}</b></h5>
+                <a href="{% url "order" %}" class="btn btn-warning text-light w-100 py-2 mt-3 px-3">Place Order</a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="no_item">
+        <h1 class="text-center">😔 Cart Is Empty</h1>
+    </div>
+    {% endif %}
+    
+</section>
+{% endblock content %}

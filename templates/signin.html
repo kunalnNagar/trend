@@ -1,0 +1,35 @@
+{% extends "base.html" %} {% block content %}
+<section class="signup-bg">
+  <div class="row w-100">
+    <div class="col-lg-4 offset-lg-4">
+      <div class="signup-form">
+        <form action="" novalidate method="post">
+            {% csrf_token %}
+           {% if eror %}
+           <div class="pb-3">
+            <h6><label for="username">Username:</label></h6>
+           <input type="text" class="form-control" placeholder="Enter Username..." name="username" id="username">
+           </div>
+           <div>
+            <h6><label for="password">Password:</label></h6>
+           <input type="password" class="form-control" placeholder="Enter Password..." name="password" id="password">
+           </div>
+           <p class="text-danger">{{eror}}</p>
+           {% else %}
+           <div class="pb-3">
+            <h6><label for="username">Username:</label></h6>
+           <input type="text" class="form-control" placeholder="Enter Username..." name="username" id="username">
+           </div>
+           <div>
+            <h6><label for="password">Password:</label></h6>
+           <input type="password" class="form-control" placeholder="Enter Password..." name="password" id="password">
+           </div>
+           {% endif %}
+          <button type="submit" class="btn btn-primary border w-100 my-3">Submit</button>
+          <a href="{% url "signup" %}">Don't have an account? Click me</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}

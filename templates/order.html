@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="overlay-item">
+        <div class="order-now">
+            <div class="order-details">
+                <h3 class="py-3">Delivery Details </h3>
+                <form method="post">
+                    {% csrf_token %}
+                    {{o_form.as_p}}
+                    <p>Your total Amount: {{total_price}}</p>
+                    <p>{{error}}</p>
+                    <button type="submit" class="btn py-2 w-100 text-center btn-primary">submit</button>
+                </form>
+                <a href="{% url "cart" %}" class="btn mt-2 py-2 w-100 text-center btn-danger">Cancel</a>
+            </div>
+        </div>
+    </div>
+{% endblock content %}

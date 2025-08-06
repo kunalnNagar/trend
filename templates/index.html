@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="slider1 container">
+      <div class="swiper swiper1">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="row align-itmes-center">
+              <div class="col-lg-5 col-md-12">
+                <div class="slider-text1 p-4">
+                  <h1 class="display-1 mb-4">Wood Beds</h1>
+                  <p class="pe-3 mb-5">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                    Molestiae aliquid aliquam earum! Ipsum, molestiae! Officiis
+                    odit voluptas molestias soluta necessitatibus itaqu.
+                  </p>
+                  <a href="" class="slide-btn">Buy Now</a>
+                </div>
+              </div>
+              <div
+                class="col-lg-7 slide-img1 col-md-12 d-flex align-items-center"
+              >
+                <img src="/static/image/bed-slide1.png" class="img-fluid" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="row align-itmes-center">
+              <div class="col-lg-5 col-md-12">
+                <div class="slider-text1 p-4">
+                  <h1 class="display-1 mb-4">Chairs</h1>
+                  <p class="pe-3 mb-5">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                    Molestiae aliquid aliquam earum! Ipsum, molestiae! Officiis
+                    odit voluptas molestias soluta necessitatibus itaqu.
+                  </p>
+                  <a href="" class="slide-btn">Buy Now</a>
+                </div>
+              </div>
+              <div
+                class="col-lg-7 slide-img1 col-md-12 d-flex align-items-center justify-content-center" 
+              >
+                <img src="/static/image/chair-slide2.png" style="max-width: 100%;" height="400px" alt="" />
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="row align-itmes-center">
+              <div class="col-lg-5 col-md-12">
+                <div class="slider-text1 p-4">
+                  <h1 class="display-1 mb-4">Beds & Chairs</h1>
+                  <p class="pe-3 mb-5">
+                    Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+                    Molestiae aliquid aliquam earum! Ipsum, molestiae! Officiis
+                    odit voluptas molestias soluta necessitatibus itaqu.
+                  </p>
+                  <a href="" class="slide-btn">Buy Now</a>
+                </div>
+              </div>
+              <div
+                class="col-lg-7 slide-img1 col-md-12 d-flex align-items-start justify-content-center"
+              >
+                <img src="/static/image/bednew.png" class="img-fluid" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- If we need pagination -->
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+    <!-- =========================swiper end=========================== -->
+    <!-- =========================features start=========================== -->
+
+    <section>
+      <div class="features container py-3 my-3">
+        <div class="f-text mb-5">
+          <h2>Featured Category</h2>
+        </div>
+        <div class="row">
+          <div class="col-lg-7">
+            <div class="featured-item featured-item1">
+              <p>Premium Quality</p>
+              <h3>Latest chair</h3>
+              <a href="#">Explore Now<i class="fa-solid fa-angles-right"></i></a>
+              <img src="/static/image/feature/feature_1.png" alt="" />
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="featured-item featured-item1">
+              <p>Premium Quality</p>
+              <h3>Latest chair</h3>
+              <a href="#">Explore Now<i class="fa-solid fa-angles-right"></i></a>
+              <img src="/static/image/feature/feature_2.png" height="100%" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-lg-5">
+            <div class="featured-item featured-item3">
+              <p>Premium Quality</p>
+              <h3>Latest chair</h3>
+              <a href="#">Explore Now<i class="fa-solid fa-angles-right"></i></a>
+              <img src="/static/image/feature/feature_3.png" alt="" />
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="featured-item featured-item4">
+              <p>Premium Quality</p>
+              <h3>Latest Bed</h3>
+              <a href="#">Explore Now<i class="fa-solid fa-angles-right"></i></a>
+              <img src="/static/image/bednew.png" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================features end=========================== -->
+    <!-- =========================Shop start=========================== -->
+
+    <section>
+      <div class="shop container-fluid">
+        <div class="s-text my-4 py-4 ms-3">
+          <h2>BEDS</h2>
+        </div>
+        <div class="s-contant">
+          <div class="swiper swiperprice">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper mb-4 py-3">
+              <!-- Slides -->
+              {% for item in data1 %}
+              <div class="swiper-slide">
+                <div class="shop-product">
+                  <img
+                    src="/media/{{item.itemimg}}"
+                    class="img-fluid w-100"
+                    alt=""
+                  />
+                  <div class="shop-text">
+                    <h5>{{item.itemname | truncatewords:8}}</h5>
+                    <p>PRICE: <b>₹{{item.itemprice}}</b><br><s>₹{{item.itemdiscount}}</s>(Incl of all Taxes)</p>
+                    <p>{{item.itemdesc | truncatewords:6}} <a href="{% url "details" item.id %}">Details...</a></p>
+                    <div class="shop-hide">
+                      <a href="{% url "add_to_cart" item.id %}" class="add"> <i class="fa-solid fa-cart-plus"></i> Add To Cart</a>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            <!-- If we need pagination -->
+            <div class="swiper-pagination"></div>
+
+            <!-- If we need navigation buttons -->
+            <div class="swiper-button-prev pre"><p>Previous</p></div>
+            <div class="swiper-button-next nex"><p>Next</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+<!-- If we need navigation buttons -->
+    <section>
+      <div class="shop container-fluid">
+        <div class="s-text my-4 py-4">
+          <h2>Chairs</h2>
+        </div>
+        <div class="s-contant">
+          <div class="swiper swiperprice">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper mb-4 py-3">
+              <!-- Slides -->
+              {% for item in data2 %}
+              <div class="swiper-slide">
+                <div class="shop-product">
+                  <img
+                    src="/media/{{item.itemimg}}"
+                    class="img-fluid w-100"
+                    alt=""
+                  />
+                  <div class="shop-text">
+                    <h5>{{item.itemname | truncatewords:8}}</h5>
+                    <p>PRICE: <b>₹{{item.itemprice}}</b><br><s>₹{{item.itemdiscount}}</s>(Incl of all Taxes)</p>
+                    <p>{{item.itemdesc | truncatewords:6}} <a href="{% url "details" item.id %}">Details...</a></p>
+                    <div class="shop-hide">
+                      <a href="{% url "add_to_cart" item.id %}" class="add"> <i class="fa-solid fa-cart-plus"></i> Add To Cart</a>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            <!-- If we need pagination -->
+            <div class="swiper-pagination"></div>
+
+            <!-- If we need navigation buttons -->
+            <div class="swiper-button-prev pre"><p>Previous</p></div>
+            <div class="swiper-button-next nex"><p>Next</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================Shop end=========================== -->
+
+    <!-- =========================sale start=========================== -->
+
+    <section>
+      <div class="sale container">
+        <div class="row px-lg-5 mx-lg-5 px-2 mx-2">
+          <div class="col-lg-6 image-r text-center">
+            <img src="/static/image/offer_img.png" class="img-fluid" alt="" />
+          </div>
+          <div class="col-lg-6">
+            <div class="sale-text pt-4 mt-3">
+              <h1 class="display-4 mb-5">
+                Weekly Sale on 60% Off All Products
+              </h1>
+              <div class="d-flex justify-content-evenly my-5 time">
+                <div>
+                  <span>DAYS</span>
+                  <h3>2111</h3>
+                </div>
+                <div>
+                  <span>HOURS</span>
+                  <h3>21</h3>
+                </div>
+                <div>
+                  <span>MINUTES</span>
+                  <h3>10</h3>
+                </div>
+                <div>
+                  <span>SECONDS</span>
+                  <h3>33</h3>
+                </div>
+              </div>
+              <div class="form">
+                <input
+                  type="email"
+                  placeholder="Enter Eamil Address..."
+                  name=""
+                  id=""
+                />
+                <a href="#">BOOK NOW</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================sale end=========================== -->
+
+    <!-- =========================Shop start=========================== -->
+    <section>
+      <div class="shop px-3">
+        <div class="s-text my-4 py-4">
+          <h2>Best sellers Shop</h2>
+        </div>
+        <div class="s-contant">
+          <div class="row">
+            {% for item in data3 %}
+            <div class="col-lg-3">
+              <div class="swiper-slide">
+                <div class="shop-product">
+                  <img
+                    src="/media/{{item.itemimg}}"
+                    class="img-fluid w-100"
+                    alt=""
+                  />
+                  <div class="shop-text">
+                    <h5>{{item.itemname | truncatewords:8}}</h5>
+                    <p>PRICE: <b>₹{{item.itemprice}}</b><br><s>₹{{item.itemdiscount}}</s>(Incl of all Taxes)</p>
+                    <p>{{item.itemdesc | truncatewords:6}} <a href="{% url "details" item.id %}">Details...</a></p>
+                    <div class="shop-hide">
+                      <a href="{% url "add_to_cart" item.id %}" class="add"> <i class="fa-solid fa-cart-plus"></i> Add To Cart</a>
+                      <i class="fa-regular fa-heart"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================Shop end=========================== -->
+
+    <!-- =========================Newsletter start=========================== -->
+    <section>
+      <div class="newsletter">
+        <div
+          class="news-text d-flex px-3 row w-100 justify-content-center text-center"
+        >
+          <div class="col-lg-6">
+            <p>Join Our Newsletter</p>
+            <h2 class="display-4 mb-5">
+              Subscribe to get Updated <br />
+              with new offers
+            </h2>
+            <div class="form2">
+              <input
+                type="email"
+                placeholder="Enter Eamil Address..."
+                name=""
+                id=""
+              />
+              <a href="#">BOOK NOW</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- =========================Newsletter end=========================== -->
+
+{% endblock content %}

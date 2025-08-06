@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block content %}
+<section class="signup-bg">
+  <div class="row w-100">
+    <div class="col-lg-4 offset-lg-4">
+      <div class="signup-form">
+        <form action="" novalidate method="post">
+            {% csrf_token %}
+          {% for i in form %} 
+          {% if i.errors %}
+          <h6 class="pt-3 pb-2 m-0 text-light">{{i.label}}</h6>
+           {{i}}
+           {{i.errors}}
+           {% else %}
+           <h6 class="pt-3 pb-2 m-0 text-light">{{i.label}}</h6>
+           {{i}}
+          {% endif %}
+         {% endfor %}
+          <button type="submit" class="btn btn-primary border w-100 py-3 my-3">Submit</button>
+          <a href="{% url "signin" %}">Already have an account? Click me</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock content %}
